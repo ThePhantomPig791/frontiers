@@ -1,0 +1,94 @@
+{
+  "name": "Flight",
+  "icon": "breeze_rod",
+  "abilities": {
+    "concentrate": {
+      "type": "frontiers:concentrate_over_time",
+      "power": "flight",
+      "change": {
+        "type": "palladium:conditional",
+        "condition": {
+          "type": "palladium:ability_enabled",
+          "ability": "concentrate"
+        },
+        "on_true": 0.005,
+        "on_false": {
+          "type": "frontiers:power_mastery",
+          "power": "flight",
+          "modify": "0.01 * math.pow(0.01, this)"
+        }
+      },
+      "animation_timer": {
+        "min": 0,
+        "max": 40,
+        "easing": "in_quad"
+      },
+      "state": {
+        "enabling": {
+          "type": "palladium:key_bind",
+          "behaviour": "held"
+        }
+      }
+    },
+
+    "mastery": {
+      "type": "frontiers:add_power_mastery",
+      "power": "flight",
+      "change": 0.00003,
+      "animation_timer": {
+        "min": 0,
+        "max": 400,
+        "easing": "in_cubic"
+      },
+      "state": {
+        "enabling": [
+          {
+            "type": "palladium:is_using_flight_type",
+            "flight_type": "frontiers:flight"
+          },
+          {
+            "type": "palladium:has_movement_input"
+          }
+        ]
+      }
+    },
+
+    "flight": {
+      "type": "palladium:flight",
+      "flight_type": "frontiers:flight",
+      "state": {
+        "enabling": {
+          "type": "palladium:number_comparison",
+          "value": {
+            "type": "frontiers:concentration",
+            "power": "flight"
+          },
+          "operator": ">",
+          "target": 0
+        }
+      }
+    },
+    "start_flight": {
+      "type": "frontiers:start_flight",
+      "state": {
+        "enabling": {
+          "type": "palladium:ability_enabled",
+          "ability": "concentrate"
+        }
+      }
+    },
+
+    "fall_resistance": {
+      "type": "palladium:attribute_modifier",
+      "modifier": {
+        "attribute": "minecraft:safe_fall_distance",
+        "amount": {
+          "type": "frontiers:power_mastery",
+          "power": "flight",
+          "modify": "100 * this"
+        },
+        "operation": "add_value"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "itemGroup.frontiers": "Frontiers",
+
+  "item.frontiers.example_item": "Example Item",
+
+
+  "block.frontiers.example_block": "Example Block",
+
+
+  "frontiers.configuration.title": "Frontiers Configs",
+  "frontiers.configuration.section.frontiers.common.toml": "Frontiers Configs",
+  "frontiers.configuration.section.frontiers.common.toml.title": "Frontiers Configs",
+  "frontiers.configuration.items": "Item List",
+  "frontiers.configuration.logDirtBlock": "Log Dirt Block",
+  "frontiers.configuration.magicNumberIntroduction": "Magic Number Text",
+  "frontiers.configuration.magicNumber": "Magic Number",
+
+  "commands.frontiers.power_mastery.query": "%s has %s percent mastery for the power %s",
+  "commands.frontiers.power_mastery.set": "Set %s's power master for %s to %s percent (was %s percent)"
+}

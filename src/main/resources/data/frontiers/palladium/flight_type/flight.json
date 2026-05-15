@@ -1,0 +1,29 @@
+{
+  "type": "palladium:flight",
+  "speed": {
+    "type": "frontiers:power_mastery",
+    "power": "flight",
+    "modify": "this * 5 + 1"
+  },
+  "sprint_speed": {
+    "type": "palladium:max_number",
+    "values": [
+      {
+        "type": "frontiers:power_mastery",
+        "power": "flight",
+        "modify": "this * 25 - 0.5"
+      },
+      {
+        "type": "frontiers:power_mastery",
+        "power": "flight",
+        "modify": "this * 5 + 1"
+      }
+    ]
+  },
+  "animation": {
+    "asset_id": "palladium:flight/default",
+    "max_lean": 35,
+    "body_stiffness": 20,
+    "limb_stiffness": 12
+  }
+}
